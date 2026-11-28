@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Score BD — Bangladesh Cricket Hub | বাংলাদেশ ক্রিকেট</title>
+<meta name="description" content="Bangladesh cricket hub: upcoming fixtures, recent results, player stats and the WTC points table. Real data as of 28 November 2026.">
+<style>
+:root{
+  --green:#006a4e; --green-deep:#003d2c; --green-bright:#00a86b;
+  --red:#f42a41; --red-dark:#c81e32; --gold:#f5c518; --ink:#0d1f18;
+  --paper:#f4f7f4; --card:#ffffff; --muted:#5b6b63; --line:#dde7df;
+  --shadow:0 10px 30px rgba(0,61,44,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Bengali",sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ---------- header / hero ---------- */
+header{background:linear-gradient(135deg,var(--green-deep) 0%,var(--green) 55%,#00875f 100%);color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-70px;top:-70px;width:340px;height:340px;border:70px solid rgba(255,255,255,.06);border-radius:50%}
+header::before{content:"";position:absolute;right:60px;bottom:-120px;width:260px;height:260px;border:46px solid rgba(245,197,24,.14);border-radius:50%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;position:relative;z-index:2;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:52px;height:52px;border-radius:14px;background:var(--red);display:grid;place-items:center;font-size:26px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:rotate(-4deg)}
+.logo h1{font-size:24px;letter-spacing:.5px;line-height:1.1}
+.logo h1 span{color:var(--gold)}
+.logo small{display:block;font-size:12px;opacity:.85;letter-spacing:2px;text-transform:uppercase}
+.lang-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
+.lang-btn:hover{background:rgba(255,255,255,.28)}
+.hero{padding:26px 0 34px;position:relative;z-index:2}
+.hero h2{font-size:clamp(30px,5vw,52px);line-height:1.08;font-weight:900;max-width:640px}
+.hero h2 em{font-style:normal;color:var(--gold)}
+.hero p{margin-top:12px;max-width:620px;opacity:.92;font-size:17px}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.badge{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.25);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.badge b{color:var(--gold)}
+.next-match{margin-top:22px;background:#fff;color:var(--ink);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.next-match .nm-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:800}
+.next-match .nm-teams{font-size:26px;font-weight:900;line-height:1.15}
+.next-match .nm-teams small{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.countdown{display:flex;gap:10px;margin-left:auto}
+.cd-box{background:var(--green-deep);color:#fff;border-radius:12px;min-width:66px;padding:9px 6px;text-align:center}
+.cd-box b{display:block;font-size:24px;line-height:1}
+.cd-box span{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:1px}
+
+/* ---------- nav ---------- */
+nav.sticky{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.sticky .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px 18px}
+nav.sticky a{padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+nav.sticky a:hover{background:#e3f0e8;color:var(--green)}
+
+/* ---------- sections ---------- */
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h3{font-size:26px;font-weight:900}
+.sec-head h3::before{content:"";display:inline-block;width:12px;height:12px;background:var(--red);border-radius:3px;margin-right:9px;transform:rotate(45deg)}
+.sec-head p{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin-top:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid var(--line);background:#fff;padding:7px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px;color:var(--ink)}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.chip:hover{border-color:var(--green)}
+.search{margin-left:auto;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;min-width:200px;outline:none}
+.search:focus{border-color:var(--green)}
+
+/* fixture / result cards */
+.match{display:flex;gap:16px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid var(--line)}
+.match:last-child{border-bottom:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.date-box{flex:0 0 74px;text-align:center;background:var(--green-deep);color:#fff;border-radius:12px;padding:9px 4px}
+.date-box b{display:block;font-size:22px;line-height:1}
+.date-box span{font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+.date-box.up{background:var(--red)}
+.match-body{flex:1;min-width:0}
+.match-body .fmt{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.match-body h4{font-size:18px;line-height:1.3}
+.match-body .venue{color:var(--muted);font-size:13.5px}
+.score-line{font-size:15px;margin-top:5px}
+.score-line b{font-weight:800}
+.result-tag{display:inline-block;margin-top:7px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.result-tag.win{background:#e2f5e9;color:#0a6b34}
+.result-tag.loss{background:#fde4e6;color:#a11a2b}
+.result-tag.draw{background:#fff3d6;color:#8a6d00}
+.result-tag.soon{background:#e8eefc;color:#1d4ed8}
+.series-note{font-size:13px;color:var(--muted);margin-top:4px}
+.hidden{display:none!important}
+
+/* live */
+.live-box{border:2px dashed #c9d6cc;border-radius:16px;padding:26px 22px;text-align:center;background:#fbfdfb}
+.live-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#9aa79f;margin-right:8px}
+.live-box h4{font-size:20px}
+.live-box p{color:var(--muted);max-width:560px;margin:8px auto 0}
+.live-box .retry{margin-top:14px;background:var(--green);color:#fff;border:none;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14px}
+.live-box .retry:hover{background:var(--green-deep)}
+.live-status{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* tables */
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:620px}
+th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--green-deep);color:#fff;font-size:12px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+th:first-child{border-radius:10px 0 0 0} th:last-child{border-radius:0 10px 0 0}
+tr.ban-row{background:#e8f6ee;font-weight:700}
+tr.ban-row td:first-child{border-left:4px solid var(--red)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#f0f7f2}
+.pct-bar{height:8px;background:#e3ebe5;border-radius:99px;overflow:hidden;min-width:90px}
+.pct-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-bright),var(--gold))}
+.rank-pill{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green-deep);color:#fff;font-weight:800;font-size:13px}
+.rank-pill.top{background:var(--gold);color:#3a2c00}
+
+/* stats */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.player{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;transition:transform .18s,box-shadow .18s}
+.player:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.player .role{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--red)}
+.player h4{font-size:19px;margin:3px 0 2px}
+.player .bn{color:var(--muted);font-size:13px}
+.player .big{font-size:32px;font-weight:900;color:var(--green);line-height:1.1;margin-top:8px}
+.player .big small{font-size:13px;color:var(--muted);font-weight:600}
+.player .nums{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+.player .nums div{font-size:13px;color:var(--muted)}
+.player .nums b{display:block;font-size:16px;color:var(--ink)}
+.spotlight{margin-top:14px;background:linear-gradient(135deg,#1a0f2e,#3b0f1e);color:#fff;border-radius:18px;padding:24px;position:relative;overflow:hidden}
+.spotlight::after{content:"242*";position:absolute;right:8px;bottom:-38px;font-size:150px;font-weight:900;color:rgba(255,255,255,.07);line-height:1}
+.spotlight h4{font-size:22px}
+.spotlight h4 span{color:var(--gold)}
+.spotlight p{opacity:.9;max-width:640px;margin-top:8px;position:relative;z-index:2}
+.spotlight .fact-row{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:2}
+.spotlight .fact-row b{display:block;font-size:24px;color:var(--gold)}
+.spotlight .fact-row span{font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:1px}
+
+/* rankings strip */
+.rank-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:14px}
+.rank-card{background:var(--green-deep);color:#fff;border-radius:16px;padding:18px;text-align:center}
+.rank-card:nth-child(2){background:var(--red-dark)}
+.rank-card:nth-child(3){background:#123f31}
+.rank-card .fmt{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+.rank-card b{display:block;font-size:40px;line-height:1.1;margin:6px 0}
+.rank-card span{font-size:13px;opacity:.9}
+
+/* footer */
+footer{background:var(--green-deep);color:#d7e8de;margin-top:44px;padding:34px 0 26px;font-size:14px}
+footer h5{color:#fff;font-size:17px;margin-bottom:8px}
+footer a{color:var(--gold)}
+footer .src{font-size:13px;opacity:.85;line-height:1.7}
+footer .fine{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:12.5px;opacity:.75}
+@media(max-width:640px){
+  .countdown{margin-left:0}
+  .next-match .nm-teams{font-size:21px}
+  .date-box{flex-basis:60px}
+  .search{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo">
+        <div class="logo-mark">🏏</div>
+        <div>
+          <h1>CRICKET <span>SCORE</span> BD</h1>
+          <small data-en="Bangladesh Cricket Hub" data-bn="বাংলাদেশ ক্রিকেট হাব">Bangladesh Cricket Hub</small>
+        </div>
+      </div>
+      <button class="lang-btn" id="langBtn" type="button">বাংলা</button>
+    </div>
+    <div class="hero">
+      <h2 data-en="Every Tiger roar, every run — in one place." data-bn="টাইগারদের প্রতিটি রান, প্রতিটি জয় — এক জায়গায়।">Every Tiger roar, every run — <em>in one place.</em></h2>
+      <p data-en="Fixtures, results, player records and the World Test Championship table for Bangladesh — with real, dated data. No invented scores, ever." data-bn="বাংলাদেশের সূচি, ফলাফল, খেলোয়াড়দের রেকর্ড ও বিশ্ব টেস্ট চ্যাম্পিয়নশিপের পয়েন্ট তালিকা — আসল, তারিখসহ তথ্য। কোনো বানানো স্কোর নয়, কখনোই নয়।">Fixtures, results, player records and the World Test Championship table for Bangladesh — with real, dated data. No invented scores, ever.</p>
+      <div class="hero-badges">
+        <span class="badge">WTC 2025–27: <b>#6 · 36.67%</b></span>
+        <span class="badge">ICC Test <b>#8</b> · ODI <b>#9</b> · T20I <b>#8</b></span>
+        <span class="badge" data-en="Next match: 1 Dec 2026" data-bn="পরের ম্যাচ: ১ ডিসেম্বর ২০২৬">Next match: 1 Dec 2026</span>
+      </div>
+
+      <div class="next-match" id="nextMatch">
+        <div>
+          <div class="nm-label" data-en="◆ Next match — 1st ODI" data-bn="◆ পরের ম্যাচ — ১ম ওয়ানডে">◆ Next match — 1st ODI</div>
+          <div class="nm-teams">South Africa <span style="color:var(--red)">vs</span> Bangladesh
+            <small>Buffalo Park, East London · Tue 1 Dec 2026 · 11:30 GMT / 5:30 PM Dhaka</small>
+          </div>
+        </div>
+        <div class="countdown" id="countdown" aria-label="Countdown to next match">
+          <div class="cd-box"><b id="cdD">–</b><span data-en="Days" data-bn="দিন">Days</span></div>
+          <div class="cd-box"><b id="cdH">–</b><span data-en="Hrs" data-bn="ঘণ্টা">Hrs</span></div>
+          <div class="cd-box"><b id="cdM">–</b><span data-en="Min" data-bn="মিনিট">Min</span></div>
+          <div class="cd-box"><b id="cdS">–</b><span data-en="Sec" data-bn="সেকেন্ড">Sec</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="sticky"><div class="wrap">
+  <a href="#live" data-en="● Live" data-bn="● লাইভ">● Live</a>
+  <a href="#fixtures" data-en="Fixtures" data-bn="সূচি">Fixtures</a>
+  <a href="#results" data-en="Results" data-bn="ফলাফল">Results</a>
+  <a href="#players" data-en="Players" data-bn="খেলোয়াড়">Players</a>
+  <a href="#table" data-en="Points Table" data-bn="পয়েন্ট তালিকা">Points Table</a>
+  <a href="#rankings" data-en="Rankings" data-bn="র‍্যাঙ্কিং">Rankings</a>
+</div></nav>
+
+<main class="wrap">
+
+  <!-- LIVE -->
+  <section id="live">
+    <div class="sec-head"><h3 data-en="Live Score" data-bn="লাইভ স্কোর">Live Score</h3><p data-en="Checked automatically when you open the page." data-bn="পেজ খুললেই স্বয়ংক্রিয়ভাবে যাচাই করা হয়।">Checked automatically when you open the page.</p></div>
+    <div class="card">
+      <div class="live-box" id="liveBox">
+        <h4><span class="live-dot"></span><span data-en="No live Bangladesh match right now" data-bn="এই মুহূর্তে বাংলাদেশের কোনো লাইভ ম্যাচ নেই">No live Bangladesh match right now</span></h4>
+        <p data-en="There is no Bangladesh match in progress on 28 November 2026. The next match is the 1st ODI vs South Africa on 1 December. This page never invents a live score — during a match, check back here or follow the official broadcasters linked below." data-bn="২৮ নভেম্বর ২০২৬-এ বাংলাদেশের কোনো ম্যাচ চলছে না। পরের ম্যাচ ১ ডিসেম্বর দক্ষিণ আফ্রিকার বিপক্ষে ১ম ওয়ানডে। এই পেজ কখনো বানানো লাইভ স্কোর দেখায় না — ম্যাচ চলাকালীন এখানে আবার দেখুন বা নিচের অফিসিয়াল লিংকগুলো দেখুন।">There is no Bangladesh match in progress on 28 November 2026. The next match is the 1st ODI vs South Africa on 1 December. This page never invents a live score — during a match, check back here or follow the official broadcasters linked below.</p>
+        <button class="retry" id="liveRetry" type="button" data-en="↻ Check for a live feed" data-bn="↻ লাইভ ফিড যাচাই করুন">↻ Check for a live feed</button>
+        <div class="live-status" id="liveStatus">Live feed: unavailable — no public live-score feed could be reached from this static page.</div>
+        <p style="margin-top:12px;font-size:13px"><a href="https://www.cricinfo.com/team/bangladesh-25/match-schedule-fixtures-and-results" target="_blank" rel="noopener">ESPNcricinfo — Bangladesh fixtures &amp; scores ↗</a> &nbsp;·&nbsp; <a href="https://www.icc-cricket.com/rankings" target="_blank" rel="noopener">ICC rankings ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIXTURES -->
+  <section id="fixtures">
+    <div class="sec-head"><h3 data-en="Upcoming Fixtures" data-bn="আসন্ন সূচি">Upcoming Fixtures</h3><p data-en="Bangladesh tour of South Africa 2026 — verified 28 Nov 2026." data-bn="দক্ষিণ আফ্রিকা সফর ২০২৬ — যাচাই: ২৮ নভেম্বর ২০২৬।">Bangladesh tour of South Africa 2026 — verified 28 Nov 2026.</p></div>
+    <div class="filters" id="fixFilters">
+      <button class="chip active" data-f="all" type="button">All</button>
+      <button class="chip" data-f="ODI" type="button">ODI</button>
+      <button class="chip" data-f="T20I" type="button">T20I</button>
+    </div>
+    <div class="card" id="fixList">
+      <div class="match" data-fmt="ODI">
+        <div class="date-box up"><b>01</b><span>Dec · Tue</span></div>
+        <div class="match-body"><span class="fmt">1st ODI · Tour of South Africa</span>
+          <h4>South Africa vs Bangladesh</h4>
+          <div class="venue">Buffalo Park, East London · 11:30 GMT / 5:30 PM Dhaka</div>
+          <span class="result-tag soon">⏱ Upcoming — in 3 days</span>
+        </div>
+      </div>
+      <div class="match" data-fmt="ODI">
+        <div class="date-box up"><b>04</b><span>Dec · Fri</span></div>
+        <div class="match-body"><span class="fmt">2nd ODI · Tour of South Africa</span>
+          <h4>South Africa vs Bangladesh</h4>
+          <div class="venue">St George's Park, Gqeberha · 11:30 GMT / 5:30 PM Dhaka</div>
+          <span class="result-tag soon">⏱ Upcoming</span>
+        </div>
+      </div>
+      <div class="match" data-fmt="ODI">
+        <div class="date-box up"><b>07</b><span>Dec · Mon</span></div>
+        <div class="match-body"><span class="fmt">3rd ODI · Tour of South Africa</span>
+          <h4>South Africa vs Bangladesh</h4>
+          <div class="venue">Newlands, Cape Town · 11:30 GMT / 5:30 PM Dhaka</div>
+          <span class="result-tag soon">⏱ Upcoming</span>
+        </div>
+      </div>
+      <div class="match" data-fmt="T20I">
+        <div class="date-box up"><b>10</b><span>Dec · Thu</span></div>
+        <div class="match-body"><span class="fmt">1st T20I · Tour of South Africa</span>
+          <h4>South Africa vs Bangladesh</h4>
+          <div class="venue">Diamond Oval, Kimberley · 16:00 GMT / 10:00 PM Dhaka</div>
+          <span class="result-tag soon">⏱ Upcoming</span>
+        </div>
+      </div>
+      <div class="match" data-fmt="T20I">
+        <div class="date-box up"><b>12</b><span>Dec · Sat</span></div>
+        <div class="match-body"><span class="fmt">2nd T20I · Tour of South Africa</span>
+          <h4>South Africa vs Bangladesh</h4>
+          <div class="venue">Willowmoore Park, Benoni · 12:30 GMT / 6:30 PM Dhaka</div>
+          <span class="result-tag soon">⏱ Upcoming</span>
+        </div>
+      </div>
+      <div class="match" data-fmt="T20I">
+        <div class="date-box up"><b>13</b><span>Dec · Sun</span></div>
+        <div class="match-body"><span class="fmt">3rd T20I · Tour of South Africa</span>
+          <h4>South Africa vs Bangladesh</h4>
+          <div class="venue">SuperSport Park, Centurion · 12:30 GMT / 6:30 PM Dhaka</div>
+          <span class="result-tag soon">⏱ Upcoming</span>
+        </div>
+      </div>
+      <p class="series-note" style="padding:10px 4px 0">Times: ODI 11:30 GMT, T20Is as listed (ESPNcricinfo / Cricbuzz schedule). The Test leg of this tour is already complete — see Results below.</p>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="sec-head"><h3 data-en="Recent Results" data-bn="সাম্প্রতিক ফলাফল">Recent Results</h3><p data-en="Last four Tests — all verified from match reports." data-bn="শেষ চারটি টেস্ট — ম্যাচ রিপোর্ট থেকে যাচাই করা।">Last four Tests — all verified from match reports.</p></div>
+    <div class="filters" id="resFilters">
+      <button class="chip active" data-f="all" type="button">All</button>
+      <button class="chip" data-f="draw" type="button">Draws</button>
+      <button class="chip" data-f="loss" type="button">Defeats</button>
+    </div>
+    <div class="card" id="resList">
+      <div class="match" data-fmt="loss">
+        <div class="date-box"><b>23</b><span>Nov · Mon</span></div>
+        <div class="match-body"><span class="fmt">2nd Test · Bangladesh in South Africa</span>
+          <h4>South Africa vs Bangladesh — Centurion</h4>
+          <div class="score-line">BAN <b>91</b> &amp; <b>184</b> · SA <b>494/7d</b> (Ackerman 150, Mulder 100; Mulder 7/31)</div>
+          <span class="result-tag loss">✕ South Africa won by an innings &amp; 219 runs — SA sweep series 2–0</span>
+          <div class="series-note">Match finished inside three days, 25 Nov 2026. Hridoy top-scored for BAN in 2nd innings with 41.</div>
+        </div>
+      </div>
+      <div class="match" data-fmt="loss">
+        <div class="date-box"><b>15</b><span>Nov · Sun</span></div>
+        <div class="match-body"><span class="fmt">1st Test · Bangladesh in South Africa</span>
+          <h4>South Africa vs Bangladesh — Johannesburg</h4>
+          <div class="score-line">BAN <b>400</b> &amp; <b>168</b> · SA <b>557</b> &amp; <b>12/1</b> (Hridoy 137 in BAN's 1st innings)</div>
+          <span class="result-tag loss">✕ South Africa won by 9 wickets</span>
+        </div>
+      </div>
+      <div class="match" data-fmt="draw">
+        <div class="date-box"><b>05</b><span>Nov · Thu</span></div>
+        <div class="match-body"><span class="fmt">2nd Test · West Indies in Bangladesh</span>
+          <h4>Bangladesh vs West Indies — Sylhet</h4>
+          <div class="score-line">WI <b>356</b> &amp; <b>398/6d</b> · BAN <b>386</b> &amp; <b>184/4</b> (Hridoy 242* &amp; 82)</div>
+          <span class="result-tag draw">= Match drawn — West Indies won the series 1–0</span>
+          <div class="series-note">Hridoy's 242* is the highest Test score by a Bangladeshi; his 324 runs in the match is also a Bangladesh record.</div>
+        </div>
+      </div>
+      <div class="match" data-fmt="loss">
+        <div class="date-box"><b>28</b><span>Oct · Wed</span></div>
+        <div class="match-body"><span class="fmt">1st Test · West Indies in Bangladesh</span>
+          <h4>Bangladesh vs West Indies — Mirpur</h4>
+          <div class="score-line">BAN <b>272</b> &amp; <b>142</b> · WI <b>245</b> &amp; <b>170/2</b></div>
+          <span class="result-tag loss">✕ West Indies won by 8 wickets</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYERS -->
+  <section id="players">
+    <div class="sec-head"><h3 data-en="Player Stats — Test Career" data-bn="খেলোয়াড়দের পরিসংখ্যান — টেস্ট ক্যারিয়ার">Player Stats — Test Career</h3><p data-en="ESPNcricinfo Statsguru, career figures to 25 Nov 2026. Search or tap a column to sort." data-bn="ইএসপিএনক্রিকইনফো স্ট্যাটসগুরু, ২৫ নভেম্বর ২০২৬ পর্যন্ত ক্যারিয়ার।">ESPNcricinfo Statsguru, career figures to 25 Nov 2026. Search or tap a column to sort.</p></div>
+    <div class="filters">
+      <input class="search" id="playerSearch" type="search" placeholder="Search a player… / খেলোয়াড় খুঁজুন…">
+    </div>
+    <div class="spotlight">
+      <h4>🌟 <span>Towhid Hridoy</span> — the record-breaker</h4>
+      <p>In Sylhet against West Indies (5–9 Nov 2026) Hridoy made an unbeaten <b>242</b> — passing Mushfiqur Rahim's 219* as the highest Test score by a Bangladeshi — then added 82 in the second innings. He followed it with 137 at the Wanderers against South Africa.</p>
+      <div class="fact-row">
+        <div><b>242*</b><span>Highest BAN Test score</span></div>
+        <div><b>324</b><span>Runs in one Test (BAN record)</span></div>
+        <div><b>66.44</b><span>Test average · 5 Tests, 598 runs</span></div>
+        <div><b>2</b><span>Test hundreds</span></div>
+      </div>
+    </div>
+    <div class="card table-scroll">
+      <table id="statsTable">
+        <thead><tr>
+          <th data-sort="name">Player ↕</th><th class="num" data-sort="mat">Mat ↕</th><th class="num" data-sort="runs">Runs ↕</th><th class="num" data-sort="hs">HS ↕</th><th class="num" data-sort="avg">Avg ↕</th><th class="num" data-sort="c100">100s ↕</th><th class="num" data-sort="c50">50s ↕</th><th>Role</th>
+        </tr></thead>
+        <tbody>
+          <tr data-name="mushfiqur rahim"><td><b>Mushfiqur Rahim</b><br><span style="color:var(--muted);font-size:12px">মুশফিকুর রহিম · 2005–2026</span></td><td class="num">108</td><td class="num">7062</td><td class="num">219*</td><td class="num">38.80</td><td class="num">14</td><td class="num">30</td><td>Wicketkeeper-batter</td></tr>
+          <tr data-name="mominul haque"><td><b>Mominul Haque</b><br><span style="color:var(--muted);font-size:12px">মুমিনুল হক · 2013–2026</span></td><td class="num">84</td><td class="num">5312</td><td class="num">181</td><td class="num">36.63</td><td class="num">13</td><td class="num">28</td><td>Batter</td></tr>
+          <tr data-name="shakib al hasan"><td><b>Shakib Al Hasan</b><br><span style="color:var(--muted);font-size:12px">সাকিব আল হাসান · 2007–2024</span></td><td class="num">71</td><td class="num">4609</td><td class="num">217</td><td class="num">37.77</td><td class="num">5</td><td class="num">31</td><td>All-rounder</td></tr>
+          <tr data-name="litton das"><td><b>Litton Das</b><br><span style="color:var(--muted);font-size:12px">লিটন দাস · 2015–2026</span></td><td class="num">60</td><td class="num">3723</td><td class="num">141</td><td class="num">36.86</td><td class="num">8</td><td class="num">21</td><td>Wicketkeeper-batter · T20I captain</td></tr>
+          <tr data-name="najmul hossain shanto"><td><b>Najmul Hossain Shanto</b><br><span style="color:var(--muted);font-size:12px">নাজমুল হোসেন শান্ত · 2017–2026</span></td><td class="num">48</td><td class="num">2889</td><td class="num">163</td><td class="num">32.82</td><td class="num">9</td><td class="num">8</td><td>Batter · Test captain</td></tr>
+          <tr data-name="towhid hridoy"><td><b>Towhid Hridoy</b><br><span style="color:var(--muted);font-size:12px">তাওহীদ হৃদয় · 2026</span></td><td class="num">5</td><td class="num">598</td><td class="num">242*</td><td class="num">66.44</td><td class="num">2</td><td class="num">1</td><td>Batter</td></tr>
+        </tbody>
+      </table>
+      <p class="series-note" style="padding-top:12px">Source: ESPNcricinfo Statsguru “Most runs for Bangladesh in Tests” + player records, checked 28 Nov 2026. Small differences (±1 match) can appear between Statsguru snapshots taken before/after the Centurion Test — the table uses the post-Centurion snapshot. Shakib has not played Tests since 2024; his figures are career-final to that point.</p>
+    </div>
+    <div class="stat-grid" id="playerCards"></div>
+  </section>
+
+  <!-- POINTS TABLE -->
+  <section id="table">
+    <div class="sec-head"><h3 data-en="Points Table — WTC 2025–27" data-bn="পয়েন্ট তালিকা — বিশ্ব টেস্ট চ্যাম্পিয়নশিপ ২০২৫–২৭">Points Table — WTC 2025–27</h3><p data-en="After South Africa beat Bangladesh in the 2nd Test, 25 Nov 2026." data-bn="২৫ নভেম্বর ২০২৬, ২য় টেস্টে দক্ষিণ আফ্রিকার জয়ের পর।">After South Africa beat Bangladesh in the 2nd Test, 25 Nov 2026.</p></div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Team</th><th class="num">P</th><th class="num">W</th><th class="num">L</th><th class="num">D</th><th class="num">Pts</th><th class="num">PCT</th><th style="min-width:140px">PCT bar</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank-pill top">1</span></td><td>South Africa</td><td class="num">9</td><td class="num">7</td><td class="num">2</td><td class="num">0</td><td class="num">84</td><td class="num"><b>77.78%</b></td><td><div class="pct-bar"><i style="width:77.78%"></i></div></td></tr>
+          <tr><td><span class="rank-pill">2</span></td><td>Australia</td><td class="num">13</td><td class="num">9</td><td class="num">4</td><td class="num">0</td><td class="num">108</td><td class="num"><b>69.23%</b></td><td><div class="pct-bar"><i style="width:69.23%"></i></div></td></tr>
+          <tr><td><span class="rank-pill">3</span></td><td>New Zealand</td><td class="num">7</td><td class="num">4</td><td class="num">1</td><td class="num">2</td><td class="num">56</td><td class="num"><b>66.67%</b></td><td><div class="pct-bar"><i style="width:66.67%"></i></div></td></tr>
+          <tr><td><span class="rank-pill">4</span></td><td>India</td><td class="num">12</td><td class="num">5</td><td class="num">4</td><td class="num">3</td><td class="num">72</td><td class="num"><b>50.00%</b></td><td><div class="pct-bar"><i style="width:50%"></i></div></td></tr>
+          <tr><td><span class="rank-pill">5</span></td><td>England</td><td class="num">16</td><td class="num">7</td><td class="num">8</td><td class="num">1</td><td class="num">74</td><td class="num"><b>38.54%</b></td><td><div class="pct-bar"><i style="width:38.54%"></i></div></td></tr>
+          <tr class="ban-row"><td><span class="rank-pill" style="background:var(--red)">6</span></td><td>🇧🇩 Bangladesh</td><td class="num">10</td><td class="num">3</td><td class="num">5</td><td class="num">2</td><td class="num">44</td><td class="num"><b>36.67%</b></td><td><div class="pct-bar"><i style="width:36.67%"></i></div></td></tr>
+          <tr><td><span class="rank-pill">7</span></td><td>West Indies</td><td class="num">14</td><td class="num">3</td><td class="num">8</td><td class="num">3</td><td class="num">46</td><td class="num"><b>27.38%</b></td><td><div class="pct-bar"><i style="width:27.38%"></i></div></td></tr>
+          <tr><td><span class="rank-pill">8</span></td><td>Sri Lanka</td><td class="num">8</td><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="num">13</td><td class="num"><b>13.54%</b></td><td><div class="pct-bar"><i style="width:13.54%"></i></div></td></tr>
+          <tr><td><span class="rank-pill">9</span></td><td>Pakistan</td><td class="num">11</td><td class="num">3</td><td class="num">7</td><td class="num">1</td><td class="num">16</td><td class="num"><b>12.12%</b></td><td><div class="pct-bar"><i style="width:12.12%"></i></div></td></tr>
+        </tbody>
+      </table>
+      <p class="series-note" style="padding-top:12px">Bangladesh slipped from 5th (45.83% after the drawn Sylhet Test) to 6th after losing both Tests in South Africa. The WTC final is scheduled for 9–13 June 2027 at The Oval, London. Source: Wisden / ICC WTC standings, 25–26 Nov 2026.</p>
+    </div>
+  </section>
+
+  <!-- RANKINGS -->
+  <section id="rankings">
+    <div class="sec-head"><h3 data-en="ICC Team Rankings — Bangladesh" data-bn="আইসিসি দলীয় র‍্যাঙ্কিং — বাংলাদেশ">ICC Team Rankings — Bangladesh</h3><p data-en="As published 25 Nov 2026 (ICC / Cricbuzz)." data-bn="২৫ নভেম্বর ২০২৬-এ প্রকাশিত (আইসিসি / ক্রিকবাজ)।">As published 25 Nov 2026 (ICC / Cricbuzz).</p></div>
+    <div class="rank-strip">
+      <div class="rank-card"><div class="fmt">Test</div><b>#8</b><span>Rating 72 · 31 matches</span></div>
+      <div class="rank-card"><div class="fmt">ODI</div><b>#9</b><span>Rating 81 · 41 matches</span></div>
+      <div class="rank-card"><div class="fmt">T20I</div><b>#8</b><span>Rating 222 · 55 matches</span></div>
+    </div>
+    <div class="card">
+      <h4 style="font-size:18px">How this hub stays honest</h4>
+      <p style="color:var(--muted);margin-top:6px">Every score, fixture and stat on this page was checked against a real published source on <b>28 November 2026</b> and is frozen in the page — this is a static GitHub Pages site with no live data feed of its own. When a match is on, the Live section tries a public feed; if none answers, it says so plainly instead of guessing. Figures change after every match, so re-check the sources in the footer before quoting them.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h5>Cricket Score BD — বাংলাদেশ ক্রিকেট হাব</h5>
+    <p class="src">Data as of <b>28 November 2026</b>. Sources: ESPNcricinfo (Bangladesh schedule &amp; Statsguru career records), Cricbuzz &amp; NDTV Sports (match scorecards), Wisden / ICC (WTC 2025–27 standings after SA v BAN 2nd Test, 25 Nov 2026), The Daily Star &amp; New Age (Centurion Test report, 25 Nov 2026), ICC team rankings via Cricbuzz (25 Nov 2026). Fixture times are GMT with Dhaka time (GMT+6) shown alongside.<br>
+    Note: reports of a Bangladesh–Ireland series in the same window conflict with the South Africa tour dates and could not be reconciled from two independent sources, so no Ireland fixtures or results are shown here.</p>
+    <p class="fine">Built by Nafiz (nafiz-xd) · Static single page — no server, no tracking, no invented scores · Not affiliated with the BCB, ICC or ESPNcricinfo.</p>
+  </div>
+</footer>
+
+<script>
+// ---------- countdown to 1st ODI: 1 Dec 2026, 11:30 GMT ----------
+const target = new Date('2026-12-01T11:30:00Z').getTime();
+function tick(){
+  let d = target - Date.now();
+  if(d < 0){ document.getElementById('cdD').textContent='0'; document.getElementById('cdH').textContent='0'; document.getElementById('cdM').textContent='0'; document.getElementById('cdS').textContent='0'; return; }
+  const days = Math.floor(d/864e5); d%=864e5;
+  const hrs = Math.floor(d/36e5); d%=36e5;
+  const min = Math.floor(d/6e4);
+  const sec = Math.floor(d%6e4/1e3);
+  document.getElementById('cdD').textContent=days;
+  document.getElementById('cdH').textContent=String(hrs).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(min).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(sec).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+// ---------- filters ----------
+function bindFilters(groupId, listId){
+  const g=document.getElementById(groupId), list=document.getElementById(listId);
+  if(!g||!list) return;
+  g.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    g.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    b.classList.add('active');
+    const f=b.dataset.f;
+    list.querySelectorAll('.match').forEach(m=>{
+      m.classList.toggle('hidden', f!=='all' && m.dataset.fmt!==f);
+    });
+  });
+}
+bindFilters('fixFilters','fixList');
+bindFilters('resFilters','resList');
+
+// ---------- player search + sortable stats ----------
+const search=document.getElementById('playerSearch');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  document.querySelectorAll('#statsTable tbody tr').forEach(r=>{
+    r.classList.toggle('hidden', q && !r.dataset.name.includes(q));
+  });
+});
+let sortDir={};
+document.querySelectorAll('#statsTable th[data-sort]').forEach(th=>{
+  th.style.cursor='pointer';
+  th.addEventListener('click',()=>{
+    const key=th.dataset.sort, tb=document.querySelector('#statsTable tbody');
+    const rows=[...tb.querySelectorAll('tr')];
+    const idx=[...th.parentNode.children].indexOf(th);
+    sortDir[key]=!sortDir[key]; const dir=sortDir[key]?1:-1;
+    rows.sort((a,b)=>{
+      const av=a.children[idx].textContent.trim(), bv=b.children[idx].textContent.trim();
+      const an=parseFloat(av.replace(/[^0-9.]/g,'')), bn=parseFloat(bv.replace(/[^0-9.]/g,''));
+      if(!isNaN(an)&&!isNaN(bn)) return (an-bn)*dir;
+      return av.localeCompare(bv)*dir;
+    });
+    rows.forEach(r=>tb.appendChild(r));
+  });
+});
+
+// ---------- EN / BN toggle ----------
+let bn=false;
+document.getElementById('langBtn').addEventListener('click',()=>{
+  bn=!bn;
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.textContent = bn ? (el.dataset.bn||el.dataset.en) : el.dataset.en;
+  });
+  document.getElementById('langBtn').textContent = bn ? 'English' : 'বাংলা';
+  document.documentElement.lang = bn ? 'bn' : 'en';
+});
+
+// ---------- live feed attempt (honest fallback) ----------
+// Tries a public ESPN scoreboard endpoint; CORS / no-match / any error
+// leaves the honest "no live match" state in place. Never fabricates.
+async function checkLive(){
+  const st=document.getElementById('liveStatus');
+  st.textContent='Checking public live feeds…';
+  const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),6000);
+  try{
+    const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/cricket/scoreboard',{signal:ctrl.signal});
+    clearTimeout(t);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    const evs=(j.events||[]).filter(e=>JSON.stringify(e).toLowerCase().includes('bangladesh'));
+    const live=evs.find(e=>(e.status&&e.status.type&&e.status.type.state)==='in');
+    if(live){
+      st.textContent='Live match found in the public feed — open ESPNcricinfo for ball-by-ball (this static page does not render live commentary).';
+    }else{
+      st.textContent='Live feed reached, but no Bangladesh match is in progress. Next match: 1st ODI vs South Africa, 1 Dec 2026.';
+    }
+  }catch(err){
+    clearTimeout(t);
+    st.textContent='Live feed unavailable — the public feed could not be reached from this static page (offline / blocked). No score is shown rather than a guessed one. Next match: 1st ODI vs South Africa, 1 Dec 2026.';
+  }
+}
+document.getElementById('liveRetry').addEventListener('click',checkLive);
+checkLive();
+</script>
+</body>
+</html>
